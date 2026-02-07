@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Rose Day ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#ffd1e8;
+  overflow:hidden;
+}
+
+/* 🌸 POP-UP ANIMATION */
+@keyframes popup{
+  from{opacity:0; transform:scale(0.6);}
+  to{opacity:1; transform:scale(1);}
+}
+
+/* 🌹 PURE CSS ROSE PETALS */
+.petal{
+  position:fixed;
+  top:-20px;
+  width:14px;
+  height:14px;
+  background:#ff5fa2;
+  border-radius:50% 50% 50% 0;
+  transform:rotate(45deg);
+  animation:fall linear infinite;
+  opacity:0.8;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(120vh) rotate(360deg);
+  }
+}
+
+/* PAGES */
+.page{
+  display:none;
+  width:100vw;
+  height:100vh;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+}
+
+.active{
+  display:flex;
+}
+
+/* BUTTON */
+button{
+  margin-top:30px;
+  padding:14px 35px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d94;
+  color:white;
+  font-size:16px;
+  box-shadow:0 8px 20px rgba(255,77,148,0.6);
+}
+
+/* 🌹 PAGE 1 */
+#page1 h1{
+  font-family:'Pacifico',cursive;
+  font-size:52px;
+  color:#b30059;
+  text-shadow:3px 5px 12px rgba(0,0,0,0.3);
+  transform:rotate(-6deg);
+  animation:popup 1s ease;
+}
+
+/* 🌸 PAGE 2 */
+#page2{
+  justify-content:flex-start;
+  padding-top:30px;
+}
+
+.cards{
+  display:flex;
+  gap:20px;
+  overflow-x:auto;
+  padding:20px;
+  width:100%;
+}
+
+.cards::-webkit-scrollbar{
+  display:none;
+}
+
+.flip-card{
+  min-width:260px;
+  height:360px;
+  perspective:1000px;
+  animation:popup 0.8s ease;
+}
+
+.flip-inner{
+  width:100%;
+  height:100%;
+  transition:transform 0.8s;
+  transform-style:preserve-3d;
+}
+
+.flip-inner.flipped{
+  transform:rotateY(180deg);
+}
+
+.front,.back{
+  position:absolute;
+  width:100%;
+  height:100%;
+  backface-visibility:hidden;
+  border-radius:20px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.25);
+}
+
+.front img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:20px;
+}
+
+.back{
+  background:#ff8fc1;
+  color:white;
+  padding:25px;
+  transform:rotateY(180deg);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:15px;
+}
+
+/* NEXT BUTTON */
+.next-btn{
+  position:fixed;
+  bottom:20px;
+}
+
+/* 🌷 PAGE 3 */
+#page3 h2{
+  font-family:'Pacifico',cursive;
+  font-size:44px;
+  color:#c2185b;
+  animation:popup 1s ease;
+}
+
+#page3 p{
+  font-family:'Pacifico',cursive;
+  font-size:32px;
+  margin-top:15px;
+  color:#ad1457;
+  animation:popup 1.4s ease;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+  <h1>HAPPY ROSE DAY</h1>
+  <button onclick="go(2)">SAME TO YOU</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+  <div class="cards">
+
+    <div class="flip-card" onclick="flip(this,'t1','I know that you don\\'t have interest in me but I will try my best to convince you')">
+      <div class="flip-inner">
+        <div class="front"><img src="./photo1.jpg"></div>
+        <div class="back"><span id="t1"></span></div>
+      </div>
+    </div>
+
+    <div class="flip-card" onclick="flip(this,'t2','Don\\'t worry I won\\'t exceed my limits but I will keep trying one more time')">
+      <div class="flip-inner">
+        <div class="front"><img src="./photo2.jpg"></div>
+        <div class="back"><span id="t2"></span></div>
+      </div>
+    </div>
+
+    <div class="flip-card" onclick="flip(this,'t3','This is just a trailer of my efforts to keep you happy')">
+      <div class="flip-inner">
+        <div class="front"><img src="./photo3.jpg"></div>
+        <div class="back"><span id="t3"></span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <button class="next-btn" onclick="go(3)">NEXT</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+  <h2>Wishing you a lovely Rose Day</h2>
+  <p>My beautiful</p>
+</div>
+
+<script>
+function go(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page'+n).classList.add('active');
+}
+
+function flip(card,id,text){
+  let inner = card.querySelector('.flip-inner');
+  let target = document.getElementById(id);
+
+  if(!inner.classList.contains('flipped')){
+    inner.classList.add('flipped');
+    typeText(target,text);
+  }
+}
+
+function typeText(el,text){
+  el.innerHTML="";
+  let i=0;
+  let timer=setInterval(()=>{
+    el.innerHTML+=text[i];
+    i++;
+    if(i>=text.length) clearInterval(timer);
+  },40);
+}
+
+/* CREATE PETALS */
+for(let i=0;i<25;i++){
+  let p=document.createElement("div");
+  p.className="petal";
+  p.style.left=Math.random()*100+"vw";
+  p.style.animationDuration=5+Math.random()*5+"s";
+  document.body.appendChild(p);
+}
+</script>
+
+</body>
+</html>
